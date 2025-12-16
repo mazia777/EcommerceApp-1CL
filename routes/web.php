@@ -14,6 +14,8 @@ Route::get('/products', [ProductController::class, 'index'])->name('products.ind
 Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
 
 // Catégories
+
+Route::get('/categories', [ProductController::class, 'categories'])->name('categories.index');
 Route::get('/categories/{category:slug}', [ProductController::class, 'category'])->name('categories.show');
 
 // Panier (authentification requise)

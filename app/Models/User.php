@@ -121,7 +121,7 @@ class User extends Authenticatable
     public function getOrCreateCart()
     {
         if (!$this->cart) {
-            $this->cart()->create();
+            $this->load->create();
         }
         return $this->cart;
     }

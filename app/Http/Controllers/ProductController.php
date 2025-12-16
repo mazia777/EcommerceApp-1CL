@@ -98,14 +98,27 @@ class ProductController extends Controller
         if (!$category->is_active) {
             abort(404);
         }
+    
+    
 
         // Récupère les produits de la catégorie
-        $products = Product::active()
+        $products = Product::active() 
             ->where('category_id', $category->id)
             ->with('category')
             ->latest()
             ->paginate(12);
 
         return view('categories.show', compact('category', 'products'));
+    }
+     /**
+    * Affiche toutes les catégories
+    */
+    public function categories()
+    {
+        $categories = Category::withCount('products')
+            ->where('is_active', true)
+            ->get();
+
+        return view('categories.index', compact('categories'));
     }
 }

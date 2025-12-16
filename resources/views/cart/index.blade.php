@@ -102,8 +102,15 @@
                     <form action="#" method="post">
                         @csrf
                                                 
-                        <button type="submit" class="flex items-center justify-center rounded-md border border-transparent bg-green-600 px-6 py-3 text-base font-medium text-white shadow-xs hover:bg-green-700">Payer</button>
-                                                
+                        <script async
+                src="https://js.stripe.com/v3/buy-button.js">
+                </script>
+
+                <stripe-buy-button
+                buy-button-id="buy_btn_1Sf2s5RTVOPfBFaIcinfspzh"
+                publishable-key="pk_test_51Sf2PcRTVOPfBFaIV9geG2YZukHB0I4hmYgBNeQERTzJdMwsrva44UN2N5hv94ovEdXo5f7zuZim5JKITcuvmtMZ00BFAYS4BT"
+                >
+                </stripe-buy-button>
                     </form>
                     
                 </div>
